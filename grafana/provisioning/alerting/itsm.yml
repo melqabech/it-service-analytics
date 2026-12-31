@@ -1,0 +1,38 @@
+# Two alerts: a blocking quality rule fails, or the assistant falls under its target precision.
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: it-service
+    folder: IT service desk
+    interval: 5m
+    rules:
+      - uid: dq-blocking
+        title: A blocking data quality rule fails
+        condition: C
+        for: 0s
+        noDataState: Alerting
+        annotations: {summary: "Do not use the dashboards. Read dashboard 2, then call the data owner."}
+        labels: {owner: data-team}
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: itsm-mart
+            model: {refId: A, format: table, rawQuery: true, rawSql: "SELECT count(*)::float AS failing FROM mart.quality_result WHERE status = 'FAIL'"}
+          - refId: C
+            datasourceUid: __expr__
+            model: {refId: C, type: threshold, expression: A, conditions: [{evaluator: {type: gt, params: [0]}}]}
+      - uid: routing-precision
+        title: The routing assistant is under 80 % of right suggestions
+        condition: C
+        for: 0s
+        noDataState: Alerting
+        annotations: {summary: "Switch the suggestions off and review the last errors with the dispatchers."}
+        labels: {owner: ai-owner}
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: itsm-mart
+            model: {refId: A, format: table, rawQuery: true, rawSql: "SELECT (100.0 * avg(hit::int))::float AS precision FROM mart.routing_suggestion WHERE shown"}
+          - refId: C
+            datasourceUid: __expr__
+            model: {refId: C, type: threshold, expression: A, conditions: [{evaluator: {type: lt, params: [80]}}]}

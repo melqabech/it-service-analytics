@@ -1,0 +1,546 @@
+{
+ "uid": "it-service-routing",
+ "title": "3. Routing assistant (prototype)",
+ "tags": [
+  "it-service"
+ ],
+ "schemaVersion": 41,
+ "editable": false,
+ "links": [
+  {
+   "type": "dashboards",
+   "tags": [
+    "it-service"
+   ],
+   "asDropdown": false,
+   "title": "",
+   "includeVars": false
+  }
+ ],
+ "timepicker": {
+  "hidden": true
+ },
+ "time": {
+  "from": "2012-05-01T00:00:00Z",
+  "to": "2012-05-15T23:59:59Z"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "team",
+    "label": "First team",
+    "type": "query",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "itsm-mart"
+    },
+    "refresh": 1,
+    "sort": 1,
+    "query": "SELECT 'All' UNION SELECT first_team FROM mart.routing_suggestion WHERE shown",
+    "current": {
+     "text": "All",
+     "value": "All"
+    }
+   }
+  ]
+ },
+ "panels": [
+  {
+   "type": "text",
+   "title": "",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 2
+   },
+   "transparent": true,
+   "options": {
+    "mode": "markdown",
+    "content": "Replay of 3 May 2012 onwards on past incidents. When an incident leaves its first team, the assistant names the team that resolved similar ones, or says nothing. It was **never used by a team**: the figures below say what it would have suggested, not what it would have saved."
+   },
+   "id": 1
+  },
+  {
+   "type": "stat",
+   "title": "First transfers replayed",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT count(*) FROM mart.routing_suggestion",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 2,
+    "w": 6,
+    "h": 4
+   },
+   "options": {
+    "reduceOptions": {
+     "values": true,
+     "calcs": []
+    },
+    "colorMode": "none",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 34
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {},
+     "unit": "locale",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "id": 2
+  },
+  {
+   "type": "stat",
+   "title": "The assistant speaks on",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT 100.0 * avg(shown::int) FROM mart.routing_suggestion",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 6,
+    "y": 2,
+    "w": 6,
+    "h": 4
+   },
+   "options": {
+    "reduceOptions": {
+     "values": true,
+     "calcs": []
+    },
+    "colorMode": "none",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 34
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {},
+     "unit": "percent",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "id": 3
+  },
+  {
+   "type": "stat",
+   "title": "It names the resolving team in",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT 100.0 * avg(hit::int) FROM mart.routing_suggestion WHERE shown",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 12,
+    "y": 2,
+    "w": 6,
+    "h": 4
+   },
+   "options": {
+    "reduceOptions": {
+     "values": true,
+     "calcs": []
+    },
+    "colorMode": "none",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 34
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {},
+     "unit": "percent",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "id": 4
+  },
+  {
+   "type": "stat",
+   "title": "First destination was the resolving team in",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT 100.0 * avg(first_destination_hit::int) FROM mart.routing_suggestion WHERE shown",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 18,
+    "y": 2,
+    "w": 6,
+    "h": 4
+   },
+   "options": {
+    "reduceOptions": {
+     "values": true,
+     "calcs": []
+    },
+    "colorMode": "none",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 34
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#f47230"
+     },
+     "custom": {},
+     "unit": "percent",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "id": 5
+  },
+  {
+   "type": "barchart",
+   "title": "Right team, by what \"similar\" means (% of the transfers where the assistant speaks)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT similar_on || ' (' || count(*) || ')' AS \"Similar on\", (100.0 * avg(hit::int))::float AS \"Assistant\", (100.0 * avg(first_destination_hit::int))::float AS \"First destination\" FROM mart.routing_suggestion WHERE shown GROUP BY similar_on HAVING count(*) >= 20 ORDER BY count(*) DESC",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 6,
+    "w": 12,
+    "h": 8
+   },
+   "options": {
+    "orientation": "vertical",
+    "xField": "Similar on",
+    "showValue": "always",
+    "barWidth": 0.7,
+    "barRadius": 0.1,
+    "groupWidth": 0.75,
+    "xTickLabelSpacing": 0,
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom",
+     "calcs": []
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {
+      "fillOpacity": 90,
+      "lineWidth": 0,
+      "axisGridShow": false,
+      "axisPlacement": "auto"
+     },
+     "unit": "percent",
+     "decimals": 0
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Assistant"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#257de0"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "First destination"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#f47230"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "id": 6
+  },
+  {
+   "type": "barchart",
+   "title": "Who was right, when the assistant speaks (number of transfers)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT CASE WHEN hit AND first_destination_hit THEN 'Both right' WHEN hit THEN 'Assistant only' WHEN first_destination_hit THEN 'First destination only' ELSE 'Neither' END AS \"Case\", count(*) AS \"Transfers\" FROM mart.routing_suggestion WHERE shown GROUP BY 1 ORDER BY 2 DESC",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 12,
+    "y": 6,
+    "w": 12,
+    "h": 8
+   },
+   "options": {
+    "orientation": "horizontal",
+    "xField": "Case",
+    "showValue": "always",
+    "barWidth": 0.7,
+    "barRadius": 0.1,
+    "groupWidth": 0.75,
+    "xTickLabelSpacing": 0,
+    "legend": {
+     "showLegend": false,
+     "displayMode": "list",
+     "placement": "bottom",
+     "calcs": []
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {
+      "fillOpacity": 90,
+      "lineWidth": 0,
+      "axisGridShow": false,
+      "axisPlacement": "auto"
+     },
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "id": 7
+  },
+  {
+   "type": "table",
+   "title": "Suggestions and what happened",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT to_char(asked_at AT TIME ZONE 'Europe/Brussels', 'DD Mon HH24:MI') AS \"Transfer\", case_id AS \"Incident\", product AS \"Product\", first_team AS \"First team\", suggested_team AS \"Suggestion\", round((100 * share)::numeric) AS \"Share, %\", similar_incidents AS \"Similar incidents\", similar_on AS \"Similar on\", first_destination AS \"Sent to\", resolver_team AS \"Resolved by\", CASE WHEN hit THEN '✓' ELSE '✕' END AS \"Right\" FROM mart.routing_suggestion WHERE shown AND ('$team' = 'All' OR first_team = '$team') ORDER BY asked_at LIMIT 200",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 14,
+    "w": 24,
+    "h": 14
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {
+      "align": "left",
+      "wrapText": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Right"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 70
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Share, %"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 90
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Product"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 110
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "First team"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 110
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Similar on"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 280
+       }
+      ]
+     }
+    ]
+   },
+   "id": 8
+  }
+ ]
+}

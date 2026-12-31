@@ -1,0 +1,6 @@
+id,case,expected,answer,passed,reason,why
+BC1,A product that always goes through a relay,C1,C1,True,"100% of the 24 similar incidents (same product, first team and country) were resolved by C1","The assistant should name the resolver, not the usual relay (G146 2nd)."
+BC2,A frequent product with a clear destination in one country,G97,G97,True,"89% of the 70 similar incidents (same product, first team and country) were resolved by G97",80 % of similar incidents at least were resolved by one team.
+BC3,"The same product in another country, where teams share the work",silent,silent,True,"no clear destination: 52% of the 23 similar incidents (same product, first team and country) were resolved by J5",No team resolves 80 % of these incidents. A guess would be wrong half of the time.
+BC4,An incident that always comes back,keep,keep,True,"100% of the 13 similar incidents (same product and first team) were resolved by D1, the team that has it now","The first team resolved all the similar incidents after a transfer. It should ask for information, not transfer."
+BC5,A product never seen,silent,silent,True,fewer than 3 similar incidents are known,"No history, no suggestion."

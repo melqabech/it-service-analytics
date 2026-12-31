@@ -1,0 +1,5 @@
+rule,right_on_all_test,right_when_assistant_speaks
+First destination chosen by the team,0.6059479553903345,0.6022408963585434
+Most frequent resolver of the product,0.39776951672862454,0.7563025210084033
+Usual destination of the first team for the product,0.23234200743494424,0.41456582633053224
+"Routing assistant, if it always spoke",0.42100371747211895,0.8935574229691877

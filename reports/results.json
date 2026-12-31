@@ -1,0 +1,90 @@
+{
+  "run_id": "8d28fe4edbe0",
+  "kpis": {
+    "incidents_opened": 4728.0,
+    "median_hours_to_resolve": 0.6319444444444444,
+    "resolved_within_24h": 78.92842016094875,
+    "median_hours_to_close": 111.87777777777778,
+    "first_line_rate": 69.25031766200762,
+    "ping_pong_rate": 8.90439932318105,
+    "transfers_per_incident": 0.7091793570219966,
+    "reopened_rate": 3.536637018212622,
+    "wait_user_share": 36.816821348147364,
+    "queue_share": 24.147684165592185
+  },
+  "quality": {
+    "warning": 9,
+    "pass": 4
+  },
+  "routing": {
+    "n_test": 1076,
+    "right_all": 0.42100371747211895,
+    "human_first_destination_all": 0.6059479553903345,
+    "n_shown": 357,
+    "coverage": 0.33178438661710036,
+    "precision_shown": 0.8935574229691877,
+    "precision_shown_ci": [
+      0.8547282684934069,
+      0.9316457972862217
+    ],
+    "human_on_shown": 0.6022408963585434,
+    "human_on_shown_ci": [
+      0.46035808472754153,
+      0.7176787314893134
+    ],
+    "gap": 0.29131652661064433,
+    "gap_ci": [
+      0.1684719118244616,
+      0.45136435901141775
+    ],
+    "assistant_right_team_wrong": 119,
+    "assistant_wrong_team_right": 15,
+    "median_hours_when_team_wrong": 69.05694444444444,
+    "transfers_when_team_wrong": 317,
+    "n_shown_away": 305,
+    "precision_shown_away": 0.9114754098360656,
+    "human_on_shown_away": 0.7049180327868853,
+    "gap_away": 0.2065573770491803,
+    "gap_away_ci": [
+      0.08134695601668514,
+      0.3581657130937481
+    ],
+    "right_all_away": 0.43798024149286496,
+    "human_all_away": 0.7156970362239298,
+    "n_products_shown": 61
+  },
+  "routing_challenger": {
+    "n_train_transfers": 308,
+    "right_all": 0.5483271375464684,
+    "precision_same_coverage": 0.8795518207282913
+  },
+  "business_cases": "5/5",
+  "slow_incident_warning": {
+    "n_train": 1809,
+    "n_test": 1303,
+    "slow_share_test": 0.2340752110514198,
+    "auc": 0.6807565951575283,
+    "average_precision": 0.4152923222382032,
+    "auc_team_rate_only": 0.6637520943526398,
+    "slow_found_in_top20pct": 0.3770491803278688,
+    "precision_top20pct": 0.44061302681992337
+  },
+  "ping_pong": {
+    "n": 1733,
+    "median_hours_without": 10.538472222222222,
+    "median_hours_with": 45.3,
+    "ratio_raw": 2.918972593142906,
+    "ratio_adjusted": 1.9983152706940221,
+    "ratio_adjusted_ci": [
+      1.5604728035836912,
+      2.79438791681831
+    ]
+  },
+  "conformity": {
+    "Closed without a resolution step": 0.0,
+    "Work done again after the resolution (reopened)": 3.536637018212622,
+    "Transfer from first line straight to third line": 3.855005753739931,
+    "Came back to a team that had already handled it (ping-pong)": 24.22324510932106,
+    "Escalated, then resolved by the first line": 19.86254295532646
+  }
+}

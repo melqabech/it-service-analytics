@@ -1,0 +1,14 @@
+rule_id,dimension,severity,rule,failing,total,status,effect,run_id
+DQ01,completeness,blocking,Every line of the export is in the core table,0,65533,pass,,8d28fe4edbe0
+DQ02,uniqueness,blocking,"No duplicated event (same incident, instant, status, sub-status, team, owner)",0,65533,pass,,8d28fe4edbe0
+DQ03,consistency,blocking,Hours by state add up to the time to resolve,0,7554,pass,,8d28fe4edbe0
+DQ04,confidentiality,blocking,No column of the core or mart zones holds an owner name,0,137,pass,,8d28fe4edbe0
+DQ05,validity,warning,"The status is known (not ""Unmatched"")",5,65533,warning,"None on the indicators (5 events, less than one hour in total).",8d28fe4edbe0
+DQ06,completeness,warning,Function division is filled in,6950,65533,warning,No indicator by function division is published.,8d28fe4edbe0
+DQ07,completeness,warning,The event was made by a person whose country is known,6380,65533,warning,97 % of these events come from the system user; they are excluded from any count of persons.,8d28fe4edbe0
+DQ08,accuracy,warning,An owner name designates one person (same name in one country only),168,1439,warning,"Names are first names only. No indicator by person can be trusted, on top of the privacy issue.",8d28fe4edbe0
+DQ09,timeliness,warning,The impact is known at each event (not copied from the latest value),7554,7554,warning,The export only has the latest impact. It is forbidden as a model input.,8d28fe4edbe0
+DQ10,completeness,warning,The incident has a resolution,8,7554,warning,Excluded from the time to resolve.,8d28fe4edbe0
+DQ11,representativeness,warning,The incident was opened on a day for which the extract is complete,2826,7554,warning,Rates and durations are computed on the complete days only (2 to 4 May 2012). No trend by opening week is published.,8d28fe4edbe0
+DQ12,accuracy,warning,Time stamps carry the local offset (+02:00 in summer),62244,65533,warning,"Read without its offset, every spring event is one hour early. The core zone converts to an absolute instant.",8d28fe4edbe0
+DQ13,validity,warning,The country is a lower-case code of two letters,789,65533,warning,"544 events written ""SE"" are merged with ""se""; 245 events written ""0"" become ""unknown"".",8d28fe4edbe0

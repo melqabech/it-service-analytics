@@ -1,0 +1,520 @@
+{
+ "uid": "it-service-trust",
+ "title": "2. Can we trust these figures?",
+ "tags": [
+  "it-service"
+ ],
+ "schemaVersion": 41,
+ "editable": false,
+ "links": [
+  {
+   "type": "dashboards",
+   "tags": [
+    "it-service"
+   ],
+   "asDropdown": false,
+   "title": "",
+   "includeVars": false
+  }
+ ],
+ "timepicker": {
+  "hidden": true
+ },
+ "time": {
+  "from": "2012-05-01T00:00:00Z",
+  "to": "2012-05-15T23:59:59Z"
+ },
+ "templating": {
+  "list": []
+ },
+ "panels": [
+  {
+   "type": "stat",
+   "title": "Median time to resolve",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT value * 60 AS value FROM mart.kpi_value WHERE kpi_id = 'median_hours_to_resolve'",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "options": {
+    "reduceOptions": {
+     "values": true,
+     "calcs": []
+    },
+    "colorMode": "none",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 34
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {},
+     "unit": "suffix: min",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "id": 1
+  },
+  {
+   "type": "stat",
+   "title": "Same incidents, naive reading (last event)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT value * 1 / 24 AS value FROM mart.kpi_value WHERE kpi_id = 'median_hours_to_close'",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 6,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "options": {
+    "reduceOptions": {
+     "values": true,
+     "calcs": []
+    },
+    "colorMode": "none",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 34
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {},
+     "unit": "suffix: days",
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "id": 2
+  },
+  {
+   "type": "text",
+   "title": "",
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 4
+   },
+   "transparent": true,
+   "options": {
+    "mode": "markdown",
+    "content": "The system closes many incidents **by itself about 7 days after the resolution**. Measured on the last event, the median time is counted in days; measured on the resolution, it is counted in minutes. Before any dashboard, the definition has to be agreed with the service owner."
+   },
+   "id": 3
+  },
+  {
+   "type": "barchart",
+   "title": "A trend that must not be published: median hours to resolve, by opening week",
+   "description": "The extract keeps only the older incidents that were still alive in May: the slow ones.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT to_char(opening_week, 'DD Mon') AS \"Week of\", median_hours_to_resolve AS \"Median hours\" FROM mart.selection_effect ORDER BY opening_week",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 4,
+    "w": 12,
+    "h": 8
+   },
+   "options": {
+    "orientation": "vertical",
+    "xField": "Week of",
+    "showValue": "always",
+    "barWidth": 0.7,
+    "barRadius": 0.1,
+    "groupWidth": 0.75,
+    "xTickLabelSpacing": 0,
+    "legend": {
+     "showLegend": false,
+     "displayMode": "list",
+     "placement": "bottom",
+     "calcs": []
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {
+      "fillOpacity": 90,
+      "lineWidth": 0,
+      "axisGridShow": false,
+      "axisPlacement": "auto"
+     },
+     "unit": "suffix: h",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "id": 4
+  },
+  {
+   "type": "table",
+   "title": "Agreement between the three public copies of the log",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT copy AS \"Copy\", count(*) FILTER (WHERE field_present) AS \"Fields compared\", count(*) FILTER (WHERE NOT field_present) AS \"Fields missing\", max(rows_matched) AS \"Events matched\", coalesce(sum(differences), 0) AS \"Differences\" FROM mart.source_reconciliation GROUP BY 1 ORDER BY 2 DESC",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 12,
+    "y": 4,
+    "w": 12,
+    "h": 8
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {
+      "align": "left",
+      "wrapText": true
+     }
+    },
+    "overrides": []
+   },
+   "id": 5
+  },
+  {
+   "type": "table",
+   "title": "Data quality rules",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT rule_id AS \"Rule\", status AS \"Status\", dimension AS \"Dimension\", rule AS \"What is checked\", failing AS \"Failing\", total AS \"Out of\", effect AS \"Effect on the figures\" FROM mart.quality_result ORDER BY rule_id",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 12,
+    "w": 24,
+    "h": 17
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {
+      "align": "left",
+      "wrapText": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Status"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "custom.width",
+        "value": 90
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "value",
+          "options": {
+           "pass": {
+            "text": "✓ pass",
+            "color": "#0ca30c"
+           },
+           "warning": {
+            "text": "⚠ known",
+            "color": "#c98500"
+           },
+           "FAIL": {
+            "text": "✕ FAIL",
+            "color": "#d03b3b"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Rule"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 70
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Dimension"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 150
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Failing"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 80
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Out of"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 80
+       }
+      ]
+     }
+    ]
+   },
+   "id": 6
+  },
+  {
+   "type": "table",
+   "title": "Dictionary of indicators",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT name AS \"Indicator\", round(value::numeric, 2) AS \"Value\", unit AS \"Unit\", n AS \"Incidents\", definition AS \"Definition\", trap AS \"How it is misread\", run_id AS \"Source fingerprint\" FROM mart.kpi_value",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 29,
+    "w": 24,
+    "h": 18
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {
+      "align": "left",
+      "wrapText": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Indicator"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 220
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Value"
+      },
+      "properties": [
+       {
+        "id": "decimals",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Value"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 80
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Unit"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 80
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Incidents"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 90
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Source fingerprint"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 150
+       }
+      ]
+     }
+    ]
+   },
+   "id": 7
+  }
+ ]
+}

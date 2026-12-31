@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: it-service
+    folder: IT service desk
+    type: file
+    allowUiUpdates: false
+    options: {path: "${ITSM_DASHBOARDS}"}

@@ -1,0 +1,748 @@
+{
+ "uid": "it-service-performance",
+ "title": "1. IT service desk: performance",
+ "tags": [
+  "it-service"
+ ],
+ "schemaVersion": 41,
+ "editable": false,
+ "links": [
+  {
+   "type": "dashboards",
+   "tags": [
+    "it-service"
+   ],
+   "asDropdown": false,
+   "title": "",
+   "includeVars": false
+  }
+ ],
+ "timepicker": {
+  "hidden": true
+ },
+ "time": {
+  "from": "2012-05-01T00:00:00Z",
+  "to": "2012-05-15T23:59:59Z"
+ },
+ "templating": {
+  "list": []
+ },
+ "panels": [
+  {
+   "type": "text",
+   "title": "",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 2
+   },
+   "transparent": true,
+   "options": {
+    "mode": "markdown",
+    "content": "**Incidents opened on 2, 3 and 4 May 2012**, the only complete working days of the extract. Real log of Volvo IT (BPI Challenge 2013). Definitions and known limits of each figure: dashboard 2."
+   },
+   "id": 1
+  },
+  {
+   "type": "stat",
+   "title": "Incidents opened",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT value * 1 AS value FROM mart.kpi_value WHERE kpi_id = 'incidents_opened'",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 2,
+    "w": 4,
+    "h": 4
+   },
+   "options": {
+    "reduceOptions": {
+     "values": true,
+     "calcs": []
+    },
+    "colorMode": "none",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 34
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {},
+     "unit": "locale",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "id": 2
+  },
+  {
+   "type": "stat",
+   "title": "Median time to resolve",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT value * 60 AS value FROM mart.kpi_value WHERE kpi_id = 'median_hours_to_resolve'",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 4,
+    "y": 2,
+    "w": 4,
+    "h": 4
+   },
+   "options": {
+    "reduceOptions": {
+     "values": true,
+     "calcs": []
+    },
+    "colorMode": "none",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 34
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {},
+     "unit": "suffix: min",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "id": 3
+  },
+  {
+   "type": "stat",
+   "title": "Resolved within 24 hours",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT value * 1 AS value FROM mart.kpi_value WHERE kpi_id = 'resolved_within_24h'",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 8,
+    "y": 2,
+    "w": 4,
+    "h": 4
+   },
+   "options": {
+    "reduceOptions": {
+     "values": true,
+     "calcs": []
+    },
+    "colorMode": "none",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 34
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {},
+     "unit": "percent",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "id": 4
+  },
+  {
+   "type": "stat",
+   "title": "Resolved by first line",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT value * 1 AS value FROM mart.kpi_value WHERE kpi_id = 'first_line_rate'",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 12,
+    "y": 2,
+    "w": 4,
+    "h": 4
+   },
+   "options": {
+    "reduceOptions": {
+     "values": true,
+     "calcs": []
+    },
+    "colorMode": "none",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 34
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {},
+     "unit": "percent",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "id": 5
+  },
+  {
+   "type": "stat",
+   "title": "Incidents with ping-pong",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT value * 1 AS value FROM mart.kpi_value WHERE kpi_id = 'ping_pong_rate'",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 16,
+    "y": 2,
+    "w": 4,
+    "h": 4
+   },
+   "options": {
+    "reduceOptions": {
+     "values": true,
+     "calcs": []
+    },
+    "colorMode": "none",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 34
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {},
+     "unit": "percent",
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "id": 6
+  },
+  {
+   "type": "stat",
+   "title": "Reopened",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT value * 1 AS value FROM mart.kpi_value WHERE kpi_id = 'reopened_rate'",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 20,
+    "y": 2,
+    "w": 4,
+    "h": 4
+   },
+   "options": {
+    "reduceOptions": {
+     "values": true,
+     "calcs": []
+    },
+    "colorMode": "none",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "auto",
+    "text": {
+     "valueSize": 34
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {},
+     "unit": "percent",
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "id": 7
+  },
+  {
+   "type": "barchart",
+   "title": "Where the time goes before resolution (% of elapsed hours)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT state AS \"State\", pct AS \"Share\" FROM mart.state_time ORDER BY pct DESC",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 6,
+    "w": 12,
+    "h": 8
+   },
+   "options": {
+    "orientation": "horizontal",
+    "xField": "State",
+    "showValue": "always",
+    "barWidth": 0.7,
+    "barRadius": 0.1,
+    "groupWidth": 0.75,
+    "xTickLabelSpacing": 0,
+    "legend": {
+     "showLegend": false,
+     "displayMode": "list",
+     "placement": "bottom",
+     "calcs": []
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {
+      "fillOpacity": 90,
+      "lineWidth": 0,
+      "axisGridShow": false,
+      "axisPlacement": "auto"
+     },
+     "unit": "percent",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "id": 8
+  },
+  {
+   "type": "barchart",
+   "title": "Median hours to resolve, by number of teams involved",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT CASE teams WHEN 1 THEN '1 team' WHEN 5 THEN '5 or more' ELSE teams || ' teams' END AS \"Teams\", median_hours AS \"Median hours\" FROM mart.by_teams ORDER BY teams",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 12,
+    "y": 6,
+    "w": 12,
+    "h": 8
+   },
+   "options": {
+    "orientation": "vertical",
+    "xField": "Teams",
+    "showValue": "always",
+    "barWidth": 0.7,
+    "barRadius": 0.1,
+    "groupWidth": 0.75,
+    "xTickLabelSpacing": 0,
+    "legend": {
+     "showLegend": false,
+     "displayMode": "list",
+     "placement": "bottom",
+     "calcs": []
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {
+      "fillOpacity": 90,
+      "lineWidth": 0,
+      "axisGridShow": false,
+      "axisPlacement": "auto"
+     },
+     "unit": "suffix: h",
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "id": 9
+  },
+  {
+   "type": "table",
+   "title": "Relays: the first destination passes the incident on to another team",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT product AS \"Product\", from_team AS \"From\", relay_team AS \"Relay\", resolver_team AS \"Resolved by\", incidents AS \"Incidents\", round(median_hours::numeric, 1) AS \"Median hours\" FROM mart.relay ORDER BY incidents DESC, median_hours DESC LIMIT 8",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 14,
+    "w": 12,
+    "h": 10
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {
+      "align": "left",
+      "wrapText": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Median hours"
+      },
+      "properties": [
+       {
+        "id": "decimals",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Product"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 110
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "From"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 110
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Relay"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 110
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Resolved by"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 110
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Incidents"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 110
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Median hours"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 110
+       }
+      ]
+     }
+    ]
+   },
+   "id": 10
+  },
+  {
+   "type": "table",
+   "title": "By organisation of the first team",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT org_line AS \"Organisation\", incidents AS \"Incidents\", round(first_line_pct) AS \"First line alone, %\", round(ping_pong_pct, 1) AS \"Ping-pong, %\", round(median_hours::numeric, 1) AS \"Median hours\" FROM mart.by_org_line ORDER BY incidents DESC",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 12,
+    "y": 14,
+    "w": 12,
+    "h": 10
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {
+      "align": "left",
+      "wrapText": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Median hours"
+      },
+      "properties": [
+       {
+        "id": "decimals",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Ping-pong, %"
+      },
+      "properties": [
+       {
+        "id": "decimals",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   },
+   "id": 11
+  },
+  {
+   "type": "table",
+   "title": "Support teams (30 incidents and 5 persons at least)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "itsm-mart"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "itsm-mart"
+     },
+     "rawQuery": true,
+     "format": "table",
+     "rawSql": "SELECT support_team AS \"Team\", support_line AS \"Line\", incidents AS \"Incidents\", round(resolved_here_pct) AS \"Resolved here, %\", round(ping_pong_pct) AS \"Ping-pong, %\", round(wait_user_pct) AS \"Time waiting for user, %\", round(queue_pct) AS \"Time in queue, %\" FROM mart.team ORDER BY incidents DESC",
+     "editorMode": "code"
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 24,
+    "w": 24,
+    "h": 10
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#257de0"
+     },
+     "custom": {
+      "align": "left",
+      "wrapText": true
+     }
+    },
+    "overrides": []
+   },
+   "id": 12
+  }
+ ]
+}

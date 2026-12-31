@@ -1,0 +1,23 @@
+copy,field,rows_reference,rows_copy,rows_matched,field_present,differences
+XES log,ts,65533,65533,65533,True,0.0
+XES log,status,65533,65533,65533,True,0.0
+XES log,sub_status,65533,65533,65533,True,0.0
+XES log,function_div,65533,65533,65533,True,0.0
+XES log,org_line,65533,65533,65533,True,0.0
+XES log,support_team,65533,65533,65533,True,0.0
+XES log,impact,65533,65533,65533,True,0.0
+XES log,product,65533,65533,65533,True,0.0
+XES log,country,65533,65533,65533,True,0.0
+XES log,owner_country,65533,65533,65533,True,0.0
+XES log,owner_name,65533,65533,65533,True,0.0
+Zenodo research copy,ts,65533,65533,65533,True,0.0
+Zenodo research copy,status,65533,65533,65533,True,0.0
+Zenodo research copy,sub_status,65533,65533,65533,False,
+Zenodo research copy,function_div,65533,65533,65533,False,
+Zenodo research copy,org_line,65533,65533,65533,False,
+Zenodo research copy,support_team,65533,65533,65533,False,
+Zenodo research copy,impact,65533,65533,65533,False,
+Zenodo research copy,product,65533,65533,65533,False,
+Zenodo research copy,country,65533,65533,65533,False,
+Zenodo research copy,owner_country,65533,65533,65533,False,
+Zenodo research copy,owner_name,65533,65533,65533,False,

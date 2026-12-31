@@ -1,0 +1,6 @@
+check,incidents,out_of,pct
+Closed without a resolution step,0,4728,0.0
+Work done again after the resolution (reopened),167,4722,3.536637018212622
+Transfer from first line straight to third line,67,1738,3.855005753739931
+Came back to a team that had already handled it (ping-pong),421,1738,24.22324510932106
+"Escalated, then resolved by the first line",289,1455,19.86254295532646
