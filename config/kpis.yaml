@@ -1,0 +1,72 @@
+# Single definition of every indicator. The SQL below builds mart.kpi_value, read by Grafana and by the weekly report.
+# `population` is a condition on core.incident. `trap` says how the indicator is usually misread.
+- id: incidents_opened
+  name: Incidents opened
+  unit: count
+  sql: count(*)
+  population: "true"
+  definition: Number of incidents opened in the period.
+  trap: Before 1 May the extract only keeps incidents that were still alive in May.
+- id: median_hours_to_resolve
+  name: Median time to resolve
+  unit: hours
+  sql: percentile_cont(0.5) WITHIN GROUP (ORDER BY h_to_resolve)
+  population: resolved_at IS NOT NULL
+  definition: Hours from opening to the last resolution (Resolved or In Call), waiting time included.
+  trap: Elapsed time, not working time. Incidents still open on 23 May are missing, so the long tail is understated.
+- id: resolved_within_24h
+  name: Resolved within 24 hours
+  unit: percent
+  sql: 100.0 * avg((h_to_resolve <= 24)::int)
+  population: resolved_at IS NOT NULL
+  definition: Share of resolved incidents whose time to resolve is at most 24 hours.
+  trap: Not an SLA. The log gives neither the contractual deadline nor the opening hours of the teams.
+- id: median_hours_to_close
+  name: Median time to last event (naive)
+  unit: hours
+  sql: percentile_cont(0.5) WITHIN GROUP (ORDER BY h_to_last_event)
+  population: "true"
+  definition: Hours from opening to the last event of the log. Shown only to compare with the time to resolve.
+  trap: The system closes many incidents by itself 7 days after resolution. This indicator measures that rule.
+- id: first_line_rate
+  name: Resolved by the first line alone
+  unit: percent
+  sql: 100.0 * avg(first_line_only::int)
+  population: resolved_at IS NOT NULL
+  definition: Share of resolved incidents that never reached a second or third line team ("push to front").
+  trap: The line is read from the team name ("2nd", "3rd", nothing). To be confirmed with the process owner.
+- id: ping_pong_rate
+  name: Incidents with ping-pong
+  unit: percent
+  sql: 100.0 * avg(ping_pong::int)
+  population: "true"
+  definition: Share of incidents that came back at least once to a team that had already handled them.
+  trap: A return can be legitimate, for instance when the first team confirms the fix with the user.
+- id: transfers_per_incident
+  name: Transfers per incident
+  unit: number
+  sql: avg(n_transfers)
+  population: "true"
+  definition: Average number of changes of support team.
+  trap: Transfers inside one team are not visible.
+- id: reopened_rate
+  name: Reopened incidents
+  unit: percent
+  sql: 100.0 * avg(reopened::int)
+  population: resolved_at IS NOT NULL
+  definition: Share of resolved incidents with any later event outside the Completed status.
+  trap: Includes administrative corrections made after the resolution.
+- id: wait_user_share
+  name: Time spent waiting for the user
+  unit: percent
+  sql: 100.0 * sum(h_wait_user) / nullif(sum(h_to_resolve), 0)
+  population: resolved_at IS NOT NULL
+  definition: Share of the total elapsed time before resolution spent in "Wait - User".
+  trap: Dominated by long incidents. This status stops the clock of the source tool, which gives a reason to overuse it.
+- id: queue_share
+  name: Time spent in queue
+  unit: percent
+  sql: 100.0 * sum(h_queue) / nullif(sum(h_to_resolve), 0)
+  population: resolved_at IS NOT NULL
+  definition: Share of the total elapsed time before resolution spent in "Queued", with nobody in charge.
+  trap: Nights and weekends are included.

@@ -1,0 +1,88 @@
+# Each rule returns the number of failing rows. `blocking` rules stop the report; the others are published with it.
+- id: DQ01
+  dimension: completeness
+  severity: blocking
+  rule: Every line of the export is in the core table
+  sql: SELECT abs((SELECT n_rows FROM raw.load_log) - (SELECT count(*) FROM core.incident_event))
+  total: SELECT n_rows FROM raw.load_log
+- id: DQ02
+  dimension: uniqueness
+  severity: blocking
+  rule: No duplicated event (same incident, instant, status, sub-status, team, owner)
+  sql: SELECT count(*) - count(DISTINCT (case_id, ts, status, sub_status, support_team, owner_name)) FROM raw.incident_event
+  total: SELECT count(*) FROM raw.incident_event
+- id: DQ03
+  dimension: consistency
+  severity: blocking
+  rule: Hours by state add up to the time to resolve
+  sql: SELECT count(*) FROM core.incident WHERE abs(h_queue + h_progress + h_wait_user + h_wait_other + h_resolved_then_reopened - h_to_resolve) > 0.01
+  total: SELECT count(*) FROM core.incident
+- id: DQ04
+  dimension: confidentiality
+  severity: blocking
+  rule: No column of the core or mart zones holds an owner name
+  sql: SELECT count(*) FROM information_schema.columns WHERE table_schema IN ('core', 'mart') AND column_name = 'owner_name'
+  total: SELECT count(*) FROM information_schema.columns WHERE table_schema IN ('core', 'mart')
+- id: DQ05
+  dimension: validity
+  severity: warning
+  rule: The status is known (not "Unmatched")
+  sql: SELECT count(*) FROM core.incident_event WHERE status = 'Unmatched'
+  total: SELECT count(*) FROM core.incident_event
+  effect: None on the indicators (5 events, less than one hour in total).
+- id: DQ06
+  dimension: completeness
+  severity: warning
+  rule: Function division is filled in
+  sql: SELECT count(*) FROM core.incident_event WHERE function_div IS NULL
+  total: SELECT count(*) FROM core.incident_event
+  effect: No indicator by function division is published.
+- id: DQ07
+  dimension: completeness
+  severity: warning
+  rule: The event was made by a person whose country is known
+  sql: SELECT count(*) FROM core.incident_event WHERE owner_country IS NULL
+  total: SELECT count(*) FROM core.incident_event
+  effect: 97 % of these events come from the system user; they are excluded from any count of persons.
+- id: DQ08
+  dimension: accuracy
+  severity: warning
+  rule: An owner name designates one person (same name in one country only)
+  sql: SELECT count(*) FROM (SELECT owner_key FROM core.incident_event WHERE owner_country IS NOT NULL AND NOT is_system GROUP BY 1 HAVING count(DISTINCT owner_country) > 1) x
+  total: SELECT count(DISTINCT owner_key) FROM core.incident_event WHERE NOT is_system
+  effect: Names are first names only. No indicator by person can be trusted, on top of the privacy issue.
+- id: DQ09
+  dimension: timeliness
+  severity: warning
+  rule: The impact is known at each event (not copied from the latest value)
+  sql: SELECT count(*) FROM (SELECT case_id FROM core.incident_event GROUP BY 1 HAVING count(DISTINCT impact) = 1) x
+  total: SELECT count(DISTINCT case_id) FROM core.incident_event
+  effect: The export only has the latest impact. It is forbidden as a model input.
+- id: DQ10
+  dimension: completeness
+  severity: warning
+  rule: The incident has a resolution
+  sql: SELECT count(*) FROM core.incident WHERE resolved_at IS NULL
+  total: SELECT count(*) FROM core.incident
+  effect: Excluded from the time to resolve.
+- id: DQ11
+  dimension: representativeness
+  severity: warning
+  rule: The incident was opened on a day for which the extract is complete
+  sql: SELECT count(*) FROM core.incident WHERE NOT in_cohort
+  total: SELECT count(*) FROM core.incident
+  effect: Rates and durations are computed on the complete days only (2 to 4 May 2012). No trend by opening week is published.
+- id: DQ12
+  dimension: accuracy
+  severity: warning
+  rule: Time stamps carry the local offset (+02:00 in summer)
+  sql: SELECT count(*) FROM raw.incident_event WHERE ts::timestamptz >= '2012-03-25 01:00+00' AND ts LIKE '%+01:00'
+  total: SELECT count(*) FROM raw.incident_event
+  effect: Read without its offset, every spring event is one hour early. The core zone converts to an absolute instant.
+- id: DQ13
+  dimension: validity
+  severity: warning
+  rule: The country is a lower-case code of two letters
+  sql: SELECT count(*) FROM raw.incident_event WHERE country !~ '^[a-z]{2}$'
+  total: SELECT count(*) FROM raw.incident_event
+  effect: 544 events written "SE" are merged with "se"; 245 events written "0" become "unknown".

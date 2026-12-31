@@ -1,0 +1,28 @@
+# Representative cases, written by the author from the log. Dispatchers would have to review them before any trial.
+# The assistant is asked on 5 May 2012 at midnight, with what was known then.
+# expected: a team name, "silent" (no suggestion) or "keep" (the first team ends up resolving it).
+- id: BC1
+  title: A product that always goes through a relay
+  situation: {product: PROD264, first_team: S42, country: se}
+  expected: C1
+  why: The assistant should name the resolver, not the usual relay (G146 2nd).
+- id: BC2
+  title: A frequent product with a clear destination in one country
+  situation: {product: PROD424, first_team: G96, country: pl}
+  expected: G97
+  why: 80 % of similar incidents at least were resolved by one team.
+- id: BC3
+  title: The same product in another country, where teams share the work
+  situation: {product: PROD424, first_team: G96, country: se}
+  expected: silent
+  why: No team resolves 80 % of these incidents. A guess would be wrong half of the time.
+- id: BC4
+  title: An incident that always comes back
+  situation: {product: PROD350, first_team: D1, country: se}
+  expected: keep
+  why: The first team resolved all the similar incidents after a transfer. It should ask for information, not transfer.
+- id: BC5
+  title: A product never seen
+  situation: {product: PROD_NEW, first_team: S42, country: se}
+  expected: silent
+  why: No history, no suggestion.
